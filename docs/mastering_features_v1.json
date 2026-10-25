@@ -1,0 +1,130 @@
+{
+  "rows": [
+    {
+      "split": "raw_generator",
+      "track": "2. SIGNAL raw.wav",
+      "sample_rate": 48000,
+      "brick16_score": 0.0,
+      "haze_score": 1.0,
+      "checkerboard_score": 0.0,
+      "ai_likeness": 0.35
+    },
+    {
+      "split": "mastered",
+      "track": "GRAVITY_master_h66.ogg",
+      "sample_rate": 48000,
+      "brick16_score": 0.0,
+      "haze_score": 0.0,
+      "checkerboard_score": 0.0,
+      "ai_likeness": 0.0
+    },
+    {
+      "split": "mastered",
+      "track": "GRAVITY_master_local.ogg",
+      "sample_rate": 48000,
+      "brick16_score": 0.0,
+      "haze_score": 0.0,
+      "checkerboard_score": 0.0,
+      "ai_likeness": 0.0
+    },
+    {
+      "split": "mastered",
+      "track": "SIGNAL_master_200803.ogg",
+      "sample_rate": 48000,
+      "brick16_score": 0.0,
+      "haze_score": 0.0,
+      "checkerboard_score": 0.0,
+      "ai_likeness": 0.0
+    },
+    {
+      "split": "mastered",
+      "track": "SIGNAL_master_951ac0.ogg",
+      "sample_rate": 48000,
+      "brick16_score": 0.0,
+      "haze_score": 0.271,
+      "checkerboard_score": 0.0,
+      "ai_likeness": 0.095
+    },
+    {
+      "split": "mastered",
+      "track": "SIGNAL_master_h66.ogg",
+      "sample_rate": 48000,
+      "brick16_score": 0.0,
+      "haze_score": 0.0,
+      "checkerboard_score": 0.0,
+      "ai_likeness": 0.0
+    },
+    {
+      "split": "mastered",
+      "track": "SIGNAL_master_local.ogg",
+      "sample_rate": 48000,
+      "brick16_score": 0.0,
+      "haze_score": 0.0,
+      "checkerboard_score": 0.0,
+      "ai_likeness": 0.0
+    },
+    {
+      "split": "mastered",
+      "track": "ZERO_master_local.ogg",
+      "sample_rate": 48000,
+      "brick16_score": 0.0,
+      "haze_score": 0.0,
+      "checkerboard_score": 0.0,
+      "ai_likeness": 0.0
+    },
+    {
+      "split": "human_ref",
+      "track": "01. Destination (A State of Trance 2024 Anthem).flac",
+      "sample_rate": 44100,
+      "brick16_score": 0.0,
+      "haze_score": 0.0,
+      "checkerboard_score": 0.008,
+      "ai_likeness": 0.002
+    },
+    {
+      "split": "human_ref",
+      "track": "02. All In.flac",
+      "sample_rate": 44100,
+      "brick16_score": 0.106,
+      "haze_score": 0.0,
+      "checkerboard_score": 0.0,
+      "ai_likeness": 0.048
+    },
+    {
+      "split": "human_ref",
+      "track": "03. BONZAI.flac",
+      "sample_rate": 44100,
+      "brick16_score": 0.0,
+      "haze_score": 0.0,
+      "checkerboard_score": 0.199,
+      "ai_likeness": 0.04
+    },
+    {
+      "split": "human_ref",
+      "track": "04. Yes Man.flac",
+      "sample_rate": 44100,
+      "brick16_score": 0.0,
+      "haze_score": 0.359,
+      "checkerboard_score": 0.64,
+      "ai_likeness": 0.253
+    },
+    {
+      "split": "human_ref",
+      "track": "05. Subterranean.flac",
+      "sample_rate": 44100,
+      "brick16_score": 0.0,
+      "haze_score": 0.0,
+      "checkerboard_score": 0.0,
+      "ai_likeness": 0.0
+    },
+    {
+      "split": "human_ref",
+      "track": "06. Spitfire.flac",
+      "sample_rate": 44100,
+      "brick16_score": 0.0,
+      "haze_score": 0.0,
+      "checkerboard_score": 0.0,
+      "ai_likeness": 0.0
+    }
+  ]
+}

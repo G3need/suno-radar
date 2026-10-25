@@ -1,8 +1,9 @@
-"""Suno Radar v0.1 — spectral forensics for AI-music provenance.
+"""Suno Radar v0.2 — spectral forensics for AI-music provenance.
 
 Heuristic engine for classic Suno-class tells:
   - 16 kHz brickwall (generator sample-rate ceiling)
   - 8-16 kHz haze (flat high-band noise block)
+  - 8-16 kHz periodic oscillation (vocoder alternation)
 CPU-only, NumPy/SciPy. ponytail: heuristic scores, not ML — upgrade path is
 per-tool fingerprint embeddings (README roadmap v0.3).
 """
@@ -73,7 +74,10 @@ def _checkerboard_score(P, f):
     delta = delta - delta.mean()
     d = delta / (np.sqrt(np.mean(delta ** 2)) + 1e-20)
     r1 = float(np.mean(d[:-1] * d[1:]))
-    return float(np.clip(-r1, 0.0, 1.0))
+    # Strong negative lag-1 = alternating frame power = the tell. Trivial
+    # music-pumping oscillation is common in mastered audio; hard floor
+    # calibrated on 6 genre-varied human commercial references (2026-10-25).
+    return float(np.clip((-r1 - 0.30) / 0.42, 0.0, 1.0))
 
 
 def analyze(path):
@@ -105,7 +109,7 @@ def analyze(path):
     ai_likeness = (0.45 * brick_score) + (0.35 * haze_score) + (0.20 * check_score)
     verdict = ("classic Suno-class tells" if ai_likeness > 0.55 else
                "mixed / possibly cleaned or mastered" if ai_likeness > 0.25 else
-               "no classic tells (v0.1 heuristics)")
+               "no classic tells (v0.2 heuristics)")
 
     return {
         "file": str(path),

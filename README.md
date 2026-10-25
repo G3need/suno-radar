@@ -24,26 +24,27 @@ Suno Radar's niche — stated honestly, NOT "first detector":
    these tells from inside, not only detecting them.
 3. CPU-only heuristics that complement, not replace, ML detectors like the above.
 
-## Our unfair advantage
+## Why producer-side vantage matters
 
-We spent months defeating these tells from the producer side (Sovereign-DSP:
-BWE welds, HF tapers, noise shaping on Suno sources). We know exactly what
-mastering does to generator fingerprints — from inside. Detection that
-survives mastering is the hard problem; we've lived it.
+The authors spent months mastering real Suno sources to commercial grade
+(BWE welds, HF tapers, noise shaping) — defeating these tells from inside.
+Detection that survives mastering is the hard problem; this codebase starts
+from the producer's perspective on what mastering does to generator
+fingerprints, not only the detector's perspective on what remains.
 
 ## Honest limits (v0.1)
 
 - Heuristic scores, not ML. False positives on naturally HF-poor mixes
   (quiet ambient, acoustic) — read the raw numbers, not just the verdict.
-- Mastering shifts everything: a well-restored Suno track (like our own
-  Draconis masters) scores "human" on the brickwall metric. That is the
-  roadmap problem (v0.2+), not a bug to hide.
+- Mastering shifts everything: a well-restored Suno track scores "human"
+  on the brickwall metric. That is the roadmap problem (v0.4), not a bug
+  to hide.
 
 ## Roadmap
 
 - v0.2: checkerboard peak-pattern detector, batch dir scan, HTML evidence
   report with spectrogram crops.
-- v0.3: per-tool fingerprints (Suno v4 / v4.5 / v5, Udio, Mureka) from
+- v0.3: per-tool fingerprints (Suno generations, Udio, Mureka) from
   curated reference sets.
 - v0.4: mastering-robust scoring (train on before/after mastering pairs).
 

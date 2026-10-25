@@ -52,6 +52,19 @@ fingerprints, not only the detector's perspective on what remains.
 
     pip install numpy scipy soundfile   # soundfile optional: enables FLAC/OGG/MP3
     PYTHONPATH=. python -m suno_radar.scan path/to/track.flac
+    PYTHONPATH=. python -m suno_radar.scan path/to/album_folder/   # batch mode
+
+## Evidence gallery
+
+Raw generator source — 16 kHz ceiling + flat 8-16 kHz noise block
+(haze flatness 0.53, brick depth ~-33 dB):
+
+![raw](docs/demo_raw_suno.png)
+
+After commercial mastering — air band restored, haze dispersed
+(haze flatness 0.07):
+
+![mastered](docs/demo_mastered.png)
 
 ## Tests
 

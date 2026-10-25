@@ -56,6 +56,26 @@ def _band_flatness(P, f, lo, hi):
     return float(np.exp(np.mean(np.log(Pb))) / np.mean(Pb))
 
 
+def _checkerboard_score(P, f):
+    """Periodic oscillation in high-band frame power -> checkerboard tell.
+
+    Autocorrelation of frame-to-frame 8-16 kHz log-power deltas; strong
+    negative lag-1 correlation = alternating energy = checkerboard pattern.
+    ponytail: heuristic, not ML; v0.3 replaces with per-tool fingerprints.
+    """
+    m = (f >= 8000) & (f < 16000)
+    if m.sum() < 8 or P.shape[1] < 20:
+        return 0.0
+    band = P[m].mean(axis=0)
+    delta = np.diff(np.log10(band + 1e-20))
+    if delta.size < 16:
+        return 0.0
+    delta = delta - delta.mean()
+    d = delta / (np.sqrt(np.mean(delta ** 2)) + 1e-20)
+    r1 = float(np.mean(d[:-1] * d[1:]))
+    return float(np.clip(-r1, 0.0, 1.0))
+
+
 def analyze(path):
     x, sr = load_audio(path)
     f, P = spectral_profile(x, sr)
@@ -76,7 +96,13 @@ def analyze(path):
     haze = _band_flatness(P, f, 8000, 16000)
     haze_score = 0.0 if haze is None else float(np.clip((haze - 0.08) / 0.30, 0.0, 1.0))
 
-    ai_likeness = 0.6 * brick_score + 0.4 * haze_score
+    # Tell 3: checkerboard peak patterns. Trendy generators exhibit periodic
+    # oscillation in high-band envelope power (phasey/tremolo artifacts).
+    check_score = _checkerboard_score(P, f)
+
+    # Ponytail: linear blend of three independent orthogonal signals; replacing
+    # with trained per-tool fingerprint classifier (v0.3 roadmap).
+    ai_likeness = (0.45 * brick_score) + (0.35 * haze_score) + (0.20 * check_score)
     verdict = ("classic Suno-class tells" if ai_likeness > 0.55 else
                "mixed / possibly cleaned or mastered" if ai_likeness > 0.25 else
                "no classic tells (v0.1 heuristics)")
@@ -88,7 +114,8 @@ def analyze(path):
         "brick16_score": round(brick_score, 3),
         "haze_8_16k_flatness": None if haze is None else round(haze, 4),
         "haze_score": round(haze_score, 3),
+        "checkerboard_score": round(check_score, 3),
         "ai_likeness": round(ai_likeness, 3),
         "verdict": verdict,
-        "caveat": "v0.1 heuristics; mastering shifts fingerprints — read raw numbers",
+        "caveat": "v0.2 heuristics; mastering shifts fingerprints — read raw numbers",
     }

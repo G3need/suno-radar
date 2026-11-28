@@ -3,6 +3,8 @@
 Open-source spectral forensics for AI-music provenance. Feed it a track, get a
 heuristic report on the classic Suno-class tells, with raw numbers as evidence.
 
+**Quickstart guide:** A worked report walkthrough and what each metric actually means are in the [Suno Radar Quickstart Pack](https://geneed.gumroad.com/l/suno-radar-quickstart).
+
 ## Why this exists (landscape, researched 2026-10-25)
 
 Detector art already exists — research before building, always:
